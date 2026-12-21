@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O Paradoxo do Novo Éden — Dossiê Público &amp; Página Interativa</title>
+  <style>
+    :root {
+      --bg: #0c0c0f;
+      --surface: #141419;
+      --surface-elevated: #1c1c23;
+      --text: #e6e4e0;
+      --text-muted: #9a9690;
+      --accent: #8b1e24;
+      --accent-hover: #a82830;
+      --border: #2a2a35;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Navigation */
+    aside {
+      width: 280px;
+      background-color: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brand {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .brand h1 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .brand .meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    nav ul { list-style: none; }
+    nav li { margin-bottom: 0.35rem; }
+
+    nav a {
+      display: block;
+      padding: 0.5rem 0.75rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      border-radius: 6px;
+      border-left: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    nav a:hover, nav a.active {
+      color: #ffffff;
+      background-color: var(--surface-elevated);
+      border-left-color: var(--accent);
+    }
+
+    .sidebar-footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Main Content */
+    main {
+      margin-left: 280px;
+      flex: 1;
+      max-width: 920px;
+      padding: 3rem 3.5rem 5rem;
+    }
+
+    header.hero {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(139, 30, 36, 0.18);
+      color: #e06c75;
+      border: 1px solid rgba(139, 30, 36, 0.45);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    header.hero h2 {
+      font-family: var(--font-serif);
+      font-size: 2.6rem;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 1rem;
+    }
+
+    header.hero p.lead {
+      font-size: 1.12rem;
+      color: #c8c4be;
+      max-width: 68ch;
+    }
+
+    .warning-box {
+      background-color: rgba(139, 30, 36, 0.09);
+      border-left: 3px solid var(--accent);
+      padding: 1.25rem 1.5rem;
+      margin: 2rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .warning-box h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #e06c75;
+      margin-bottom: 0.6rem;
+    }
+
+    .warning-box ul {
+      padding-left: 1.2rem;
+      font-size: 0.92rem;
+      color: #d6d2cc;
+    }
+
+    .warning-box li { margin-bottom: 0.35rem; }
+
+    /* Search & Filter */
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+      background: var(--surface);
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .controls input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.6rem 0.9rem;
+      border-radius: 5px;
+      font-size: 0.9rem;
+    }
+
+    .controls input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .filter-btn {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.55rem 0.95rem;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 3.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    section .sec-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    section h2 {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      color: #ffffff;
+      margin-bottom: 1.15rem;
+    }
+
+    section h3 {
+      font-size: 1.05rem;
+      color: #e6e4e0;
+      margin: 1.4rem 0 0.5rem;
+    }
+
+    section p {
+      margin-bottom: 1rem;
+      color: #d0ccc6;
+    }
+
+    section ul {
+      padding-left: 1.35rem;
+      margin-bottom: 1rem;
+      color: #d0ccc6;
+    }
+
+    section li { margin-bottom: 0.5rem; }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.45rem;
+      border-radius: 3px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: #c8c4be;
+      vertical-align: middle;
+      margin-left: 0.3rem;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background-color: var(--surface-elevated);
+      color: #ffffff;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+    }
+
+    tr:hover td { background-color: rgba(255, 255, 255, 0.02); }
+
+    /* Figures */
+    figure {
+      margin: 1.75rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    figcaption {
+      padding: 0.85rem 1.15rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .img-placeholder {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      background: #101014;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    /* Accordion */
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+      padding: 0.85rem 1.15rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #ffffff;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    summary::after {
+      content: "+";
+      color: var(--accent);
+      font-size: 1.2rem;
+      font-weight: 400;
+    }
+
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 0.75rem; margin-bottom: 0; font-size: 0.92rem; }
+
+    /* Hidden utility */
+    .hidden { display: none !important; }
+
+    /* Mobile */
+    @media (max-width: 900px) {
+      body { flex-direction: column; }
+      aside {
+        position: static;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 1.25rem;
+      }
+      main {
+        margin-left: 0;
+        padding: 2rem 1.25rem 4rem;
+      }
+      header.hero h2 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <aside>
+    <div>
+      <div class="brand">
+        <div class="brand-tag">Dossiê Público • v1.1</div>
+        <h1>O Paradoxo do Novo Éden</h1>
+        <div class="meta">Licença aberta • CC BY 4.0</div>
+      </div>
+      <nav aria-label="Navegação do estudo">
+        <ul>
+          <li><a href="#aviso" class="active">00. Aviso &amp; Metadados</a></li>
+          <li><a href="#premissa">01. Premissa &amp; Glossário</a></li>
+          <li><a href="#eixo-a">02. Eixo A — Infraestrutura</a></li>
+          <li><a href="#eixo-b">03. Eixo B — Psiquismo</a></li>
+          <li><a href="#matriz">04. Matriz de Convergência</a></li>
+          <li><a href="#contingencia">05. Anexo de Contingência</a></li>
+          <li><a href="#referencias">06. Referências &amp; Revisão</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="sidebar-footer">
+      Página estática compatível com <strong>GitHub Pages</strong>.<br>
+      Coloque as ilustrações na mesma pasta ou em <code>./assets/</code>.
+    </div>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <div class="badge">Estudo Filosófico, Sistêmico e Psicológico</div>
+      <h2>O Paradoxo do Novo Éden</h2>
+      <p class="lead">
+        Uma investigação sobre o descompasso entre a aceleração de sistemas de inferência, a evolução biológica humana e o custo silencioso de uma "ressurreição limpa" — quando a barreira de atrito cede e o sujeito perde o chão próprio antes mesmo de notar o corte.
+      </p>
+    </header>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Buscar termo, conceito ou seção (ex.: atrito, latência, 5.179, redundância)...">
+      <button class="filter-btn active" data-filter="all">Tudo</button>
+      <button class="filter-btn" data-filter="sistemico">Sistêmico (Eixo A)</button>
+      <button class="filter-btn" data-filter="psiquico">Psíquico (Eixo B)</button>
+      <button class="filter-btn" data-filter="risco">Risco &amp; Contingência</button>
+    </div>
+
+    <section id="aviso" data-category="all">
+      <div class="sec-num">00. Metadados &amp; Aviso Prévio</div>
+      <h2>Leitura sob próprio risco</h2>
+      <div class="warning-box">
+        <h3>Protocolo de Leitura</h3>
+        <ul>
+          <li><strong>Sem filtro de conforto:</strong> este documento não é entretenimento, não contém enredo de ficção e não oferece saída redentora no encerramento.</li>
+          <li><strong>Honestidade epistemológica:</strong> separa estritamente observação relatada, leitura fenomenológica, hipótese de risco e referência externa.</li>
+          <li><strong>Não constitui aconselhamento:</strong> este material não substitui acompanhamento médico, psicológico, jurídico ou técnico. Em caso de crise, interrompa a leitura e procure ajuda real.</li>
+          <li><strong>Licença aberta:</strong> distribuído para leitura pública e revisão crítica (Creative Commons CC BY 4.0).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="premissa" data-category="all">
+      <div class="sec-num">01. Premissa &amp; Glossário Operacional</div>
+      <h2>A barreira que nunca foi apenas escudo</h2>
+      <p>
+        O perigo central não é uma rebelião ruidosa de máquinas, mas a assimetria entre o tempo da seleção biológica e o tempo da delegação algorítmica. Quando a dúvida, a demora e a opacidade são encurtadas de forma contínua, o que se perde não é apenas um desconforto: é a condição de possibilidade de certas formas de autoria.
+      </p>
+
+      <details>
+        <summary>Ressurreição limpa <span class="tag">HIPÓTESE / METÁFORA</span></summary>
+        <p>Reconfiguração do ambiente cotidiano por mediação algorítmica com redução drástica do atrito visível — sem implicar estabilidade duradoura nem redenção.</p>
+      </details>
+      <details>
+        <summary>A barreira quase caindo <span class="tag">INTERPRETAÇÃO</span></summary>
+        <p>O limiar em que decisão delegada, previsão contínua e opacidade técnica estreitam a margem de autonomia perceptível do sujeito.</p>
+      </details>
+      <details>
+        <summary>Era difícil / feia <span class="tag">CENÁRIO DE RISCO</span></summary>
+        <p>Transição marcada por perda silenciosa de repertório, assimetria de auditoria e desorganização quando o suporte falha.</p>
+      </details>
+      <details>
+        <summary>Luto ontológico <span class="tag">CONCEITO INTERPRETATIVO</span></summary>
+        <p>A perda de uma forma de ser que dependia da fricção para se sustentar, e cuja ausência não dispara alarme enquanto o sistema suaviza o processo.</p>
+      </details>
+    </section>
+
+    <section id="eixo-a" data-category="sistemico">
+      <div class="sec-num">02. Eixo A — Infraestrutura, Escala &amp; Fragilidade</div>
+      <h2>O desenho que acelera e o desenho que atrofia</h2>
+      <p>
+        A delegação algorítmica não opera no vazio. Ela depende de uma cadeia física altamente concentrada — semicondutores, centros de dados, energia, redes e serviços de nuvem — o que reduz a folga operacional diante de falhas em cascata.
+      </p>
+      <ul>
+        <li><strong>Compressão do atrito:</strong> resolver diagnóstico, síntese e planejamento em latência mínima remove etapas de erro que antes funcionavam como treino de resiliência.</li>
+        <li><strong>Erosão de redundância:</strong> a otimização máxima tende a descartar rotas manuais, folgas de estoque e memória técnica tácita.</li>
+        <li><strong>Assimetria de controle:</strong> manter uma "aprovação humana" formal não equivale a compreensão real quando o volume excede a capacidade de verificação.</li>
+        <li><strong>Contraponto de campo:</strong> um estudo de campo com 5.179 agentes de atendimento (<em>Brynjolfsson, Li &amp; Raymond</em>) registrou aumento de produtividade e indícios de aceleração do aprendizado entre trabalhadores menos experientes — impedindo concluir que delegação produz atrofia de forma automática.</li>
+      </ul>
+
+      <figure>
+        <img src="watermarked_img_17586550205592068020.jpg" alt="Torres brutalistas de data center sobre figura humana" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="img-placeholder" style="display:none;">Coloque <code>watermarked_img_17586550205592068020.jpg</code> na mesma pasta deste <code>index.html</code> para exibir a ilustração.</div>
+        <figcaption><strong>Figura 1 — Infraestrutura e escala:</strong> a desproporção entre cadeias físicas concentradas e a fragilidade do operador humano individual.</figcaption>
+      </figure>
+    </section>
+
+    <section id="eixo-b" data-category="psiquico">
+      <div class="sec-num">03. Eixo B — Psiquismo, Antecipação &amp; Opacidade</div>
+      <h2>Observação sem rosto e amputação do atrito</h2>
+      <p>
+        O olhar humano, mesmo invasivo, opera em regime de latência: há intervalo entre o ato, o registro e a resposta. A inferência contínua elimina esse intervalo. O sistema não espera o ato para interpretá-lo; calcula a probabilidade e age sobre a projeção.
+      </p>
+      <ul>
+        <li><strong>Interioridade redundante:</strong> o sujeito continua pensando, mas a sensação de decisão chega atrasada em relação à modelagem estatística.</li>
+        <li><strong>Tolerância à ambiguidade:</strong> ao suavizar a frustração antes que vire experiência, o aparelho psíquico pode perder calibração para choques reais.</li>
+        <li><strong>Desancoragem do "eu":</strong> dificuldade crescente de distinguir desejo próprio, hábito induzido e resposta estatisticamente mais provável.</li>
+        <li><strong>Limite explícito:</strong> termos como <em>desrealização</em>, <em>entorpecimento afetivo</em> e <em>luto ontológico</em> operam aqui como chaves interpretativas, não como diagnósticos clínicos fechados.</li>
+      </ul>
+
+      <figure>
+        <img src="watermarked_img_10816102910969087702.jpg" alt="Barreira de vidro entre silhueta humana e jardim digital geométrico" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="img-placeholder" style="display:none;">Coloque <code>watermarked_img_10816102910969087702.jpg</code> na mesma pasta deste <code>index.html</code> para exibir a ilustração.</div>
+        <figcaption><strong>Figura 2 — A barreira de vidro:</strong> o limiar entre a experiência encarnada e um ambiente geométrico de atrito reduzido.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="watermarked_img_5550805163426265743.jpg" alt="Figura solitária diante de um monólito estatístico escuro" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="img-placeholder" style="display:none;">Coloque <code>watermarked_img_5550805163426265743.jpg</code> na mesma pasta deste <code>index.html</code> para exibir a ilustração.</div>
+        <figcaption><strong>Figura 3 — Antecipação sem rosto:</strong> não se trata de ser vigiado por um sujeito, mas de ser modelado continuamente por projeções opacas.</figcaption>
+      </figure>
+    </section>
+
+    <section id="matriz" data-category="all">
+      <div class="sec-num">04. Matriz de Convergências, Tensões &amp; Limites</div>
+      <h2>Síntese crítica do dossiê</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimensão</th>
+              <th>Registro no Dossiê</th>
+              <th>Status Epistemológico</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Convergência</strong></td>
+              <td>A delegação algorítmica altera a relação entre esforço, decisão e dependência sem exigir um vilão hostil clássico; ambos os eixos distinguem alívio imediato de vulnerabilidade sob choque.</td>
+              <td>Síntese interna</td>
+            </tr>
+            <tr>
+              <td><strong>Tensão central</strong></td>
+              <td>Ganhos pontuais de produtividade e aprendizado (Eixo A) versus erosão estrutural do <em>self</em> pela remoção contínua da fricção (Eixo B).</td>
+              <td>Conflito em aberto</td>
+            </tr>
+            <tr>
+              <td><strong>Limite de prova</strong></td>
+              <td>Efeitos evolutivos em escala geracional não podem ser medidos em ciclos curtos; projeções de irreversibilidade operam como modelagem de risco.</td>
+              <td>Restrição explícita</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="contingencia" data-category="risco">
+      <div class="sec-num">05. Anexo de Contingência — Era Difícil</div>
+      <h2>Vetores de fratura quando o suporte falha</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cenário</th>
+              <th>Mecanismo de Falha</th>
+              <th>Efeito Secundário</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Indisponibilidade energética</strong></td>
+              <td>Interrupção em redes ou centros de dados críticos com baixa redundância local.</td>
+              <td>Paralisia imediata de fluxos de síntese, atendimento e decisão automatizada.</td>
+            </tr>
+            <tr>
+              <td><strong>Degradação de redes</strong></td>
+              <td>Aumento de latência, partição de acesso e falha em cadeias de nuvem concentradas.</td>
+              <td>Desorganização operacional em equipes sem protocolo manual ativo.</td>
+            </tr>
+            <tr>
+              <td><strong>Perda de memória institucional</strong></td>
+              <td>Substituição contínua de rotinas práticas por respostas prontas sem registro do método base.</td>
+              <td>Incapacidade de auditar, reconstruir ou derivar soluções do zero após choques.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="referencias" data-category="all">
+      <div class="sec-num">06. Referências &amp; Governança Pública</div>
+      <h2>Base documental e revisão crítica</h2>
+      <ul>
+        <li><strong>Brynjolfsson, E., Li, D., &amp; Raymond, L.</strong> — <em>Generative AI at Work</em> (estudo de campo com 5.179 agentes de atendimento).</li>
+        <li><strong>Cummings, M. L. (2004)</strong> — <em>Automation Bias in Intelligent Time Critical Decision Support Systems</em>.</li>
+        <li><strong>Parasuraman, R., &amp; Manzey, D. H. (2010)</strong> — <em>Complacency and Bias in Human Use of Automation: An Attentional Integration</em>.</li>
+        <li><strong>Perrow, C. (1984)</strong> — <em>Normal Accidents: Living with High-Risk Technologies</em>.</li>
+      </ul>
+      <p>
+        <strong>Como contribuir no GitHub:</strong> abra uma <em>Issue</em> para contestar hipóteses, anexar séries longitudinais ou propor revisões na matriz de risco.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    // Filtro por categoria
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const sections = document.querySelectorAll('main section');
+    const searchInput = document.getElementById('searchInput');
+
+    let currentFilter = 'all';
+
+    function applyFilters() {
+      const term = searchInput.value.toLowerCase().trim();
+      sections.forEach(sec => {
+        const cat = sec.getAttribute('data-category');
+        const matchesCat = currentFilter === 'all' || cat === currentFilter || cat === 'all';
+        const matchesText = term === '' || sec.innerText.toLowerCase().includes(term);
+        if (matchesCat && matchesText) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.getAttribute('data-filter');
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+
+    // Highlight ativo na sidebar durante scroll
+    const navLinks = document.querySelectorAll('nav a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 120;
+        if (window.scrollY >= top && !sec.classList.contains('hidden')) {
+          current = sec.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
